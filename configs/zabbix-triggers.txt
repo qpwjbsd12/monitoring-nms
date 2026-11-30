@@ -1,0 +1,14 @@
+# Zabbix 트리거 (설정 문서 발췌)
+
+# 네트워크 장비 다운: ICMP 연속 3회 무응답
+max(/RTR,icmpping,#3)=0
+# 네트워크 장비 손실: 최근 3회 손실률 50% 초과
+min(/RTR,icmppingloss,#3)>50
+# 장비 CPU (SNMP)
+last(/RTR,snmp.cpu)>80
+# NAT 뒤 서버 에이전트 끊김: 5분간 agent.ping 없음
+nodata(/HOST/agent.ping,5m)=1
+# 디스크 I/O·부하 확인 항목
+vfs.dev.read[,ops]
+vfs.dev.write[,ops]
+system.cpu.load[all,avg1]

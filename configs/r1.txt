@@ -1,0 +1,9 @@
+! R1 - 경계 라우터 (설정 문서 발췌)
+! 대학망 쪽(F0/0)으로는 EIGRP를 보내지 않고, 대학망으로 나가는 기본 경로만 관제망 안쪽에 알림
+router eigrp 100
+ eigrp router-id 1.1.1.1
+ network 203.230.52.0 0.0.0.255
+ passive-interface FastEthernet0/0
+ redistribute static metric 10000 100 255 1 1500
+ no auto-summary
+ip route 0.0.0.0 0.0.0.0 <대학망 게이트웨이>

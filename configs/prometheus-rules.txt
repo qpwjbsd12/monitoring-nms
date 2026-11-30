@@ -1,0 +1,15 @@
+# Prometheus 경보 식 (설정 문서 발췌, Alertmanager -> Slack)
+
+# 서버 수집 불가 (HostDown): 1분 지속
+expr: up == 0
+for: 1m
+
+# 서버 CPU 80% 이상
+100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m]))*100) > 80
+
+# 서버 메모리 80% 이상
+(1 - node_memory_MemAvailable_bytes/node_memory_MemTotal_bytes)*100 > 80
+
+# 서버 NIC 송수신 (평시 대비 비교용)
+rate(node_network_receive_bytes_total[5m])
+rate(node_network_transmit_bytes_total[5m])
